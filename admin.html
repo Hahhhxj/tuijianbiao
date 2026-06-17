@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 西红市职业院校技能大赛专家库人选推荐表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #4a90d9;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 32px;
+            color: #4a90d9;
+            margin-bottom: 5px;
+        }
+        .stat-item p {
+            font-size: 14px;
+            color: #666;
+        }
+        .table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #4a90d9;
+            color: white;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px 8px;
+            text-align: center;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 0 3px;
+        }
+        .btn-view {
+            background-color: #4a90d9;
+            color: white;
+        }
+        .btn-view:hover {
+            background-color: #3a7bc8;
+        }
+        .btn-delete {
+            background-color: #d9534f;
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #c9302c;
+        }
+        .btn-upload {
+            background-color: #f0ad4e;
+            color: white;
+        }
+        .btn-upload:hover {
+            background-color: #ec971f;
+        }
+        .btn-export {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        .btn-export:hover {
+            background-color: #4cae4c;
+        }
+        .btn-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 2000;
+        }
+        .modal.active {
+            display: block;
+        }
+        .modal-content {
+            background-color: white;
+            max-width: 900px;
+            max-height: 90vh;
+            margin: 20px auto;
+            border-radius: 8px;
+            overflow-y: auto;
+            padding: 30px;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4a90d9;
+        }
+        .modal-header h2 {
+            font-size: 20px;
+            color: #333;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+        .close-btn:hover {
+            color: #333;
+        }
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        .detail-section h3 {
+            background-color: #f0f0f0;
+            padding: 10px 15px;
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+            border-left: 4px solid #4a90d9;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .detail-item {
+            padding: 8px;
+        }
+        .detail-item label {
+            display: block;
+            font-weight: bold;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        .detail-item span {
+            color: #333;
+            font-size: 14px;
+        }
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .detail-table th, .detail-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+        .detail-table th {
+            background-color: #4a90d9;
+            color: white;
+        }
+        .detail-textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .submit-info {
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .search-input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            width: 200px;
+        }
+        .search-select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+        .search-btn {
+            padding: 10px 20px;
+            background-color: #4a90d9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .search-btn:hover {
+            background-color: #3a7bc8;
+        }
+        .btn-advanced {
+            background-color: #666;
+            color: white;
+        }
+        .btn-advanced:hover {
+            background-color: #555;
+        }
+        .btn-reset {
+            background-color: #999;
+            color: white;
+        }
+        .btn-reset:hover {
+            background-color: #777;
+        }
+        .advanced-panel {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .advanced-panel.active {
+            display: block;
+        }
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        .filter-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .filter-item label {
+            font-size: 13px;
+            color: #666;
+            font-weight: bold;
+        }
+        .date-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            font-weight: bold;
+        }
+        .search-summary {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .export-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .export-options {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 5px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .export-options.active {
+            display: block;
+        }
+        .export-option {
+            display: block;
+            width: 100%;
+            padding: 10px 20px;
+            text-align: left;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .export-option:hover {
+            background-color: #f0f0f0;
+        }
+        .export-option:first-child {
+            border-radius: 5px 5px 0 0;
+        }
+        .export-option:last-child {
+            border-radius: 0 0 5px 5px;
+        }
+        .print-area {
+            display: none;
+        }
+        .seal-upload-area {
+            margin: 10px 0;
+        }
+        .upload-placeholder {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background-color: #fafafa;
+            transition: all 0.3s ease;
+        }
+        .upload-placeholder:hover {
+            border-color: #4a90d9;
+            background-color: #f0f8ff;
+        }
+        .upload-placeholder.has-image {
+            border-style: solid;
+            border-color: #4a90d9;
+        }
+        .upload-placeholder img {
+            max-width: 180px;
+            max-height: 180px;
+            object-fit: contain;
+        }
+        .upload-icon {
+            font-size: 48px;
+            color: #ccc;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-area, .print-area * {
+                visibility: visible;
+            }
+            .print-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>管理后台 - 专家库人选推荐表</h1>
+        <a href="index.html" class="back-link">← 返回表单页面</a>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <h3 id="totalCount">0</h3>
+            <p>总提交数</p>
+        </div>
+        <div class="stat-item">
+            <h3 id="todayCount">0</h3>
+            <p>今日提交</p>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="快速搜索...">
+            <select class="search-select" id="searchField">
+                <option value="all">全部字段</option>
+                <option value="name">姓名</option>
+                <option value="phone">手机号</option>
+                <option value="workUnit">工作单位</option>
+                <option value="specialty">专业方向</option>
+                <option value="title">职称</option>
+            </select>
+            <button class="search-btn" id="searchBtn">搜索</button>
+            <button class="btn btn-reset" id="resetBtn">重置</button>
+            <button class="btn btn-advanced" id="advancedBtn">高级搜索</button>
+            <div class="export-dropdown">
+                <button class="btn btn-export" id="exportBtn">导出数据</button>
+                <div class="export-options" id="exportOptions">
+                    <div style="padding: 8px 10px; font-weight: bold; color: #666; font-size: 13px; border-bottom: 1px solid #eee;">导出选中</div>
+                    <button class="export-option" data-action="selected" data-format="pdf">📄 PDF</button>
+                    <button class="export-option" data-action="selected" data-format="word">📝 Word</button>
+                    <button class="export-option" data-action="selected" data-format="csv">📊 CSV</button>
+                    <div style="padding: 8px 10px; font-weight: bold; color: #666; font-size: 13px; border-bottom: 1px solid #eee;">导出全部</div>
+                    <button class="export-option" data-action="all" data-format="pdf">📄 PDF</button>
+                    <button class="export-option" data-action="all" data-format="word">📝 Word</button>
+                    <button class="export-option" data-action="all" data-format="csv">📊 CSV</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="advanced-panel" id="advancedPanel">
+            <div class="filter-row">
+                <div class="filter-item">
+                    <label>性别</label>
+                    <select class="search-select" id="filterGender">
+                        <option value="">全部</option>
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>学历</label>
+                    <select class="search-select" id="filterEducation">
+                        <option value="">全部</option>
+                        <option value="大专">大专</option>
+                        <option value="本科">本科</option>
+                        <option value="硕士">硕士</option>
+                        <option value="博士">博士</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>政治面貌</label>
+                    <select class="search-select" id="filterPolitical">
+                        <option value="">全部</option>
+                        <option value="中共党员">中共党员</option>
+                        <option value="中共预备党员">中共预备党员</option>
+                        <option value="共青团员">共青团员</option>
+                        <option value="群众">群众</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>身体状况</label>
+                    <select class="search-select" id="filterHealth">
+                        <option value="">全部</option>
+                        <option value="良好">良好</option>
+                        <option value="一般">一般</option>
+                        <option value="较差">较差</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-row">
+                <div class="filter-item">
+                    <label>工作年限范围</label>
+                    <div class="date-range">
+                        <input type="number" class="search-input" id="filterWorkYearsMin" placeholder="最低年限" style="width: 100px;">
+                        <span>-</span>
+                        <input type="number" class="search-input" id="filterWorkYearsMax" placeholder="最高年限" style="width: 100px;">
+                        <span>年</span>
+                    </div>
+                </div>
+                <div class="filter-item">
+                    <label>提交日期范围</label>
+                    <div class="date-range">
+                        <input type="date" class="search-input" id="filterDateStart" style="width: 150px;">
+                        <span>-</span>
+                        <input type="date" class="search-input" id="filterDateEnd" style="width: 150px;">
+                    </div>
+                </div>
+            </div>
+            <div class="filter-row">
+                <div class="filter-item">
+                    <label>申请赛道</label>
+                    <input type="text" class="search-input" id="filterTrack" placeholder="搜索赛道名称">
+                </div>
+                <div class="filter-item">
+                    <label>专业大类</label>
+                    <input type="text" class="search-input" id="filterMajor" placeholder="搜索专业大类">
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-summary" id="searchSummary"></div>
+        
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+            <label style="display: flex; align-items: center; cursor: pointer; margin-right: 20px;">
+                <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                <span style="margin-left: 5px;">全选</span>
+            </label>
+            <span id="selectedCount" style="color: #666; font-size: 14px;">已选择 0 条</span>
+        </div>
+        
+        <table id="dataTable">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">选择</th>
+                    <th>序号</th>
+                    <th>提交时间</th>
+                    <th>姓名</th>
+                    <th>性别</th>
+                    <th>手机号</th>
+                    <th>工作单位</th>
+                    <th>专业方向</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+            </tbody>
+        </table>
+        
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i>📋</i>
+            <p>暂无提交记录</p>
+        </div>
+    </div>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>表单详情</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="sealModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>上传公章</h2>
+                <button class="close-btn" id="closeSealModal">&times;</button>
+            </div>
+            <div id="sealModalBody">
+                <div style="margin-bottom: 20px;">
+                    <h3>专家所在单位意见公章</h3>
+                    <div class="seal-upload-area" id="unitSealArea">
+                        <input type="file" id="unitSealFile" accept="image/*" style="display: none;" onchange="handleSealUpload('unit')">
+                        <div class="upload-placeholder" onclick="document.getElementById('unitSealFile').click()">
+                            <span id="unitSealPreview"></span>
+                        </div>
+                        <p style="text-align: center; margin-top: 10px; color: #666; font-size: 14px;">点击上传公章图片</p>
+                        <button class="btn btn-delete" style="display: none; margin: 10px auto; display: none;" id="deleteUnitSeal" onclick="deleteSeal('unit')">删除公章</button>
+                    </div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h3>西红市教育研究院意见公章</h3>
+                    <div class="seal-upload-area" id="instituteSealArea">
+                        <input type="file" id="instituteSealFile" accept="image/*" style="display: none;" onchange="handleSealUpload('institute')">
+                        <div class="upload-placeholder" onclick="document.getElementById('instituteSealFile').click()">
+                            <span id="instituteSealPreview"></span>
+                        </div>
+                        <p style="text-align: center; margin-top: 10px; color: #666; font-size: 14px;">点击上传公章图片</p>
+                        <button class="btn btn-delete" style="display: none; margin: 10px auto; display: none;" id="deleteInstituteSeal" onclick="deleteSeal('institute')">删除公章</button>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-export" onclick="saveSeals()">保存公章</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

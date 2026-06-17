@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西红市职业院校技能大赛专家库人选推荐表</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="admin.html" class="admin-link">管理后台</a>
+    <div class="container">
+        <div class="status-bar" id="statusBar">
+            <span id="statusText"></span>
+        </div>
+        
+        <div class="header">
+            <h1>西红市职业院校技能大赛专家库人选推荐表</h1>
+        </div>
+
+        <form id="recommendForm">
+            <!-- 申请赛道 -->
+            <table>
+                <tr>
+                    <th width="15%">申请赛道</th>
+                    <td colspan="6">
+                        <input type="text" id="applyTrack" name="applyTrack" value="计算机类" required>
+                    </td>
+                </tr>
+                <tr>
+                    <th>专业大类</th>
+                    <td colspan="6">
+                        <input type="text" id="majorCategory" name="majorCategory" required>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 基本信息 -->
+            <table>
+                <tr>
+                    <th>姓名</th>
+                    <td width="15%">
+                        <input type="text" id="name" name="name" required>
+                    </td>
+                    <th>性别</th>
+                    <td width="10%">
+                        <select id="gender" name="gender" required>
+                            <option value="">请选择</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </td>
+                    <th>民族</th>
+                    <td width="12%">
+                        <input type="text" id="ethnicity" name="ethnicity">
+                    </td>
+                    <th>出生年月</th>
+                    <td width="15%">
+                        <input type="date" id="birthDate" name="birthDate">
+                    </td>
+                    <th>手机号</th>
+                    <td width="18%">
+                        <input type="tel" id="phone" name="phone" pattern="[0-9]{11}" placeholder="请输入11位手机号">
+                    </td>
+                </tr>
+                <tr>
+                    <th>政治面貌</th>
+                    <td>
+                        <select id="politicalStatus" name="politicalStatus">
+                            <option value="">请选择</option>
+                            <option value="中共党员">中共党员</option>
+                            <option value="中共预备党员">中共预备党员</option>
+                            <option value="共青团员">共青团员</option>
+                            <option value="群众">群众</option>
+                        </select>
+                    </td>
+                    <th>学历/学位</th>
+                    <td colspan="2">
+                        <input type="text" id="education" name="education">
+                    </td>
+                    <th>身体状况</th>
+                    <td>
+                        <select id="healthStatus" name="healthStatus">
+                            <option value="">请选择</option>
+                            <option value="健康">健康</option>
+                            <option value="一般">一般</option>
+                            <option value="较差">较差</option>
+                        </select>
+                    </td>
+                    <th>身份证号</th>
+                    <td colspan="2">
+                        <input type="text" id="idCard" name="idCard" placeholder="请输入18位身份证号">
+                    </td>
+                </tr>
+                <tr>
+                    <th>工作单位</th>
+                    <td colspan="5">
+                        <input type="text" id="workUnit" name="workUnit" required>
+                    </td>
+                    <th>职务/职称</th>
+                    <td colspan="3">
+                        <input type="text" id="position" name="position">
+                    </td>
+                </tr>
+                <tr>
+                    <th>通讯地址</th>
+                    <td colspan="5">
+                        <input type="text" id="address" name="address">
+                    </td>
+                    <th>邮政编码</th>
+                    <td>
+                        <input type="text" id="postalCode" name="postalCode">
+                    </td>
+                    <th>电子邮箱</th>
+                    <td>
+                        <input type="email" id="email" name="email" placeholder="请输入邮箱地址">
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 专业能力 -->
+            <table>
+                <tr>
+                    <th>擅长专业方向</th>
+                    <td colspan="6">
+                        <input type="text" id="specialty" name="specialty" required>
+                    </td>
+                </tr>
+                <tr>
+                    <th>专业技术职务</th>
+                    <td colspan="3">
+                        <input type="text" id="technicalPosition" name="technicalPosition">
+                    </td>
+                    <th>取得时间</th>
+                    <td colspan="3">
+                        <input type="date" id="technicalPositionDate" name="technicalPositionDate">
+                    </td>
+                </tr>
+                <tr>
+                    <th>职业资格证书</th>
+                    <td colspan="3">
+                        <input type="text" id="qualification" name="qualification">
+                    </td>
+                    <th>取得时间</th>
+                    <td colspan="3">
+                        <input type="date" id="qualificationDate" name="qualificationDate">
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 工作经历 -->
+            <table>
+                <tr>
+                    <th>工作经历</th>
+                    <td colspan="6">
+                        <textarea id="workExperience" name="workExperience" rows="4"></textarea>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 主要业绩 -->
+            <table>
+                <tr>
+                    <th>主要业绩</th>
+                    <td colspan="6">
+                        <textarea id="achievements" name="achievements" rows="4"></textarea>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 指导学生参加技能大赛情况 -->
+            <table>
+                <tr>
+                    <th colspan="5">指导学生参加技能大赛情况</th>
+                </tr>
+                <tr>
+                    <th>年份</th>
+                    <th>竞赛名称</th>
+                    <th>竞赛级别</th>
+                    <th>担任角色</th>
+                    <th>操作</th>
+                </tr>
+                <tbody id="activityTable">
+                    <tr>
+                        <td><input type="text" name="activityYear[]" placeholder="YYYY"></td>
+                        <td><input type="text" name="activityName[]"></td>
+                        <td>
+                            <select name="activityType[]">
+                                <option value="">请选择</option>
+                                <option value="市赛">市赛</option>
+                                <option value="省赛">省赛</option>
+                                <option value="国赛">国赛</option>
+                            </select>
+                        </td>
+                        <td><input type="text" name="activityRole[]"></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="button-row">
+                <button type="button" id="addRowBtn">添加行</button>
+            </div>
+
+            <!-- 专家所在单位意见 -->
+            <table>
+                <tr>
+                    <th>专家所在单位意见</th>
+                    <td colspan="6">
+                        <textarea id="unitOpinion" name="unitOpinion" rows="3"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <th></th>
+                    <td colspan="2">负责人签字：___________</td>
+                    <td colspan="2">单位公章：</td>
+                    <td colspan="2">年 月 日</td>
+                </tr>
+            </table>
+
+            <!-- 西红市教育研究院意见 -->
+            <table>
+                <tr>
+                    <th>西红市教育研究院意见</th>
+                    <td colspan="6">
+                        <textarea id="instituteOpinion" name="instituteOpinion" rows="3"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <th></th>
+                    <td colspan="2">负责人签字：___________</td>
+                    <td colspan="2">单位公章：</td>
+                    <td colspan="2">年 月 日</td>
+                </tr>
+            </table>
+
+            <!-- 承诺 -->
+            <table>
+                <tr>
+                    <th>承诺</th>
+                    <td colspan="6">
+                        <p>本人承诺以上所填信息真实准确，如有虚假，愿承担相应责任。</p>
+                        <p>承诺人签字：___________ 日期：___________</p>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- 提交按钮 -->
+            <div class="button-row">
+                <button type="submit" id="submitBtn">提交申请</button>
+                <button type="button" id="resetBtn">重置表单</button>
+                <button type="button" id="newFormBtn" style="display: none;">新建表单</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/form.js"></script>
+</body>
+</html>
